@@ -102,6 +102,18 @@
 
    ![](media/Screenshot_4.png)
 
+4. `c=-2.0`
+
+   ![](media/Screenshot_10.png)
+
+5. `c==a+b+c+d`
+
+   ![](media/Screenshot_11.png)
+
+6. `c=a*b/c+d`
+
+   ![](media/Screenshot_12.png)
+
 ---
 
 ## 5. Часть 2. Метод рекурсивного спуска
@@ -241,6 +253,18 @@ D       -> 0 | 1 | ... | 9
 3. `a=((b+c*(12+14))/d`
 
    ![](media/Screenshot_9.png)
+
+4. `a==((b+c*(12+14))/d`
+
+   ![](media/Screenshot_13.png)
+
+5. `a=b+c*(12+14)/d;g`
+
+   ![](media/Screenshot_14.png)
+
+6. `a=22+2`
+
+   ![](media/Screenshot_15.png)
 
 ---
 
