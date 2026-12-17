@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--Created with JFLAP 7.1.-->
+<structure>
+	<type>turing</type>
+	<automaton>
+		<!--The list of states.-->
+		<state id="0" name="q0_start">
+			<x>120.0</x>
+			<y>120.0</y>
+			<initial/>
+		</state>
+		<state id="1" name="q1_count1">
+			<x>320.0</x>
+			<y>120.0</y>
+		</state>
+		<state id="2" name="q2_count2">
+			<x>520.0</x>
+			<y>120.0</y>
+		</state>
+		<state id="3" name="q3_count3">
+			<x>720.0</x>
+			<y>120.0</y>
+		</state>
+		<state id="4" name="q4_count4">
+			<x>920.0</x>
+			<y>120.0</y>
+		</state>
+		<state id="5" name="q5_count5">
+			<x>1120.0</x>
+			<y>120.0</y>
+		</state>
+		<state id="6" name="q6_goback">
+			<x>1120.0</x>
+			<y>320.0</y>
+		</state>
+		<state id="7" name="q7_cleanup">
+			<x>320.0</x>
+			<y>320.0</y>
+		</state>
+		<state id="8" name="q8_accept">
+			<x>120.0</x>
+			<y>520.0</y>
+			<final/>
+		</state>
+		<state id="9" name="q9_reject">
+			<x>920.0</x>
+			<y>520.0</y>
+		</state>
+		<!--The list of transitions.-->
+
+		<!-- q0: read first symbol -->
+		<transition>
+			<from>0</from><to>1</to><read>1</read><write>X</write><move>R</move>
+		</transition>
+		<transition>
+			<from>0</from><to>8</to><read></read><write></write><move>R</move>
+		</transition>
+		<transition>
+			<from>0</from><to>9</to><read>0</read><write></write><move>R</move>
+		</transition>
+		<transition>
+			<from>0</from><to>9</to><read>-</read><write>-</write><move>R</move>
+		</transition>
+
+		<!-- q1: count 1 (already crossed one), looking for 2nd -->
+		<transition>
+			<from>1</from><to>2</to><read>1</read><write>X</write><move>R</move>
+		</transition>
+		<transition>
+			<from>1</from><to>7</to><read></read><write></write><move>L</move>
+		</transition>
+		<transition>
+			<from>1</from><to>1</to><read>X</read><write>X</write><move>R</move>
+		</transition>
+
+		<!-- q2: count 2, looking for 3rd -->
+		<transition>
+			<from>2</from><to>3</to><read>1</read><write>X</write><move>R</move>
+		</transition>
+		<transition>
+			<from>2</from><to>7</to><read></read><write></write><move>L</move>
+		</transition>
+		<transition>
+			<from>2</from><to>2</to><read>X</read><write>X</write><move>R</move>
+		</transition>
+
+		<!-- q3: count 3, looking for 4th -->
+		<transition>
+			<from>3</from><to>4</to><read>1</read><write>X</write><move>R</move>
+		</transition>
+		<transition>
+			<from>3</from><to>7</to><read></read><write></write><move>L</move>
+		</transition>
+		<transition>
+			<from>3</from><to>3</to><read>X</read><write>X</write><move>R</move>
+		</transition>
+
+		<!-- q4: count 4, looking for 5th -->
+		<transition>
+			<from>4</from><to>5</to><read>1</read><write>X</write><move>R</move>
+		</transition>
+		<transition>
+			<from>4</from><to>7</to><read></read><write></write><move>L</move>
+		</transition>
+		<transition>
+			<from>4</from><to>4</to><read>X</read><write>X</write><move>R</move>
+		</transition>
+
+		<!-- q5: count 5, crossed 5 ones -->
+		<transition>
+			<from>5</from><to>6</to><read>1</read><write>1</write><move>L</move>
+		</transition>
+		<transition>
+			<from>5</from><to>7</to><read></read><write></write><move>L</move>
+		</transition>
+		<transition>
+			<from>5</from><to>5</to><read>X</read><write>X</write><move>R</move>
+		</transition>
+
+		<!-- q6: go back to leftmost to restart cycle -->
+		<transition>
+			<from>6</from><to>6</to><read>1</read><write>1</write><move>L</move>
+		</transition>
+		<transition>
+			<from>6</from><to>6</to><read>X</read><write>X</write><move>L</move>
+		</transition>
+		<transition>
+			<from>6</from><to>0</to><read></read><write></write><move>R</move>
+		</transition>
+
+		<!-- q7: cleanup - erase all X, leave remaining 1s as result -->
+		<transition>
+			<from>7</from><to>7</to><read>X</read><write></write><move>L</move>
+		</transition>
+		<transition>
+			<from>7</from><to>7</to><read>1</read><write>1</write><move>L</move>
+		</transition>
+		<transition>
+			<from>7</from><to>8</to><read></read><write></write><move>R</move>
+		</transition>
+	</automaton>
+</structure>
